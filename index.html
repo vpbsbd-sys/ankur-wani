@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अंकुर वाणी — नवजात बाळ काळजी व माहिती</title>
+<style>
+  :root{
+    --ink:#3A2E4D;
+    --paper:#FBF2EE;
+    --coral:#D6739A;
+    --sage:#8FA68E;
+    --charcoal:#2A2A2A;
+    --line: rgba(58,46,77,0.15);
+    --card: #FFFFFF;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:var(--paper);
+    color:var(--charcoal);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing:-0.01em;
+  }
+
+  /* ====== HERO BANNER (mic avatar style) ====== */
+  .hero{
+    position:relative;
+    text-align:center;
+    background:#CFE3EE;
+    padding:36px 18px 30px;
+  }
+  .admin-link{
+    position:absolute; top:14px; right:14px;
+    background:rgba(255,255,255,0.6); border:1px solid rgba(27,42,74,0.15);
+    color:var(--ink); font-size:0.72rem; font-weight:700;
+    padding:6px 12px; border-radius:999px; cursor:pointer;
+    display:flex; align-items:center; gap:4px;
+    transition:background .15s ease;
+  }
+  .admin-link:hover{ background:#fff; }
+  .hero .crest{
+    width:84px; height:84px; margin:0 auto 14px;
+    border-radius:50%;
+    background:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 18px -8px rgba(27,42,74,0.4);
+  }
+  .hero .crest svg{ width:38px; height:38px; }
+  .hero h1{
+    font-size:1.7rem; color:var(--ink); margin-bottom:6px;
+  }
+  .hero .tagline-sub{
+    font-size:0.95rem; color:#5b6b7a; margin-bottom:14px;
+  }
+
+  /* ====== LANGUAGE TOGGLE ====== */
+  .lang-toggle{
+    display:inline-flex; gap:6px; background:rgba(255,255,255,0.6);
+    border:1px solid rgba(58,46,77,0.15); border-radius:999px; padding:4px;
+  }
+  .lang-btn{
+    border:none; background:transparent; cursor:pointer;
+    font-size:0.82rem; font-weight:700; color:var(--ink);
+    padding:6px 18px; border-radius:999px; transition:background .15s ease;
+    font-family:inherit;
+  }
+  .lang-btn.active{ background:var(--coral); color:#fff; }
+
+  /* ====== DISCLAIMER BANNER ====== */
+  .disclaimer{
+    max-width:680px; margin:14px auto 0; padding:0 18px;
+  }
+  .disclaimer span{
+    display:block; background:#FFF3E0; border:1px solid #F0C9A0;
+    border-radius:10px; padding:10px 14px;
+    font-size:0.74rem; line-height:1.6; color:#7A5A2E;
+  }
+
+  /* ====== SEARCH BAR ====== */
+  main{ display:block; }
+  .search-bar{
+    max-width:560px; margin:0 auto; padding:14px 18px 0;
+  }
+  .search-bar input{
+    width:100%; font-size:0.92rem; font-family:inherit;
+    padding:13px 16px; border-radius:12px;
+    border:1px solid var(--line); background:var(--card);
+    color:var(--charcoal); outline:none;
+    box-shadow:0 2px 8px -4px rgba(27,42,74,0.15);
+  }
+  .search-bar input:focus{ border-color:var(--coral); }
+
+  /* ====== STREAMS HEADING & PILL GRID ====== */
+  .streams-heading{
+    max-width:560px; margin:22px auto 10px; padding:0 18px;
+    font-size:1.25rem; color:var(--ink); font-family:Georgia,serif;
+  }
+  .stream-list{
+    max-width:560px; margin:0 auto; padding:0 18px 8px;
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .stream-pill{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 20px;
+    font-size:0.92rem; font-weight:600; color:var(--ink);
+    cursor:pointer;
+    box-shadow:0 2px 8px -4px rgba(27,42,74,0.12);
+    transition:border-color .15s ease, transform .1s ease, background .15s ease;
+    display:flex; align-items:center; gap:8px;
+  }
+  .stream-pill .icon{ font-size:1.05rem; }
+  .stream-pill:hover{ border-color:var(--coral); transform:translateY(-1px); }
+  .stream-pill.active{ border-color:var(--ink); background:rgba(27,42,74,0.05); }
+
+  /* ====== SECTION HEADERS ====== */
+  .section{ padding:30px 18px; max-width:760px; margin:0 auto; }
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:16px; gap:10px; flex-wrap:wrap;
+  }
+  .section-head h2{ font-size:1.35rem; color:var(--ink); }
+  .section-head .eyebrow{
+    font-size:0.68rem; text-transform:uppercase; letter-spacing:0.2em;
+    color:var(--sage); font-weight:700;
+  }
+
+  /* ====== CHIP (used for back button) ====== */
+  .chip{
+    flex:0 0 auto;
+    font-size:0.8rem; font-weight:600; color:var(--ink);
+    background:var(--card); border:1px solid var(--line);
+    padding:8px 16px; border-radius:999px; cursor:pointer;
+    white-space:nowrap;
+    transition:all .15s ease;
+  }
+  .chip:hover{ border-color:var(--ink); }
+
+  /* ====== TICKET / TALK CARDS ====== */
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
+    gap:16px;
+  }
+
+  .ticket{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 8px 20px -16px rgba(27,42,74,0.5);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .ticket:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -16px rgba(27,42,74,0.45); }
+
+  .ticket .stub{
+    flex:0 0 78px;
+    background:var(--ink);
+    color:var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px; padding:10px 6px;
+    position:relative;
+  }
+  /* perforation effect between stub and body */
+  .ticket .stub::after{
+    content:"";
+    position:absolute; right:-1px; top:0; bottom:0; width:0;
+    border-right:2px dotted rgba(247,243,233,0.4);
+  }
+  .ticket .stub .mins{
+    font-family:Georgia,serif; font-size:1.5rem; font-weight:700; line-height:1;
+  }
+  .ticket .stub .minslabel{ font-size:0.6rem; text-transform:uppercase; letter-spacing:0.1em; opacity:0.75; }
+  .ticket .stub .stamp{
+    margin-top:6px;
+    font-size:0.6rem; font-weight:700; text-transform:uppercase;
+    border:1px solid rgba(247,243,233,0.5);
+    border-radius:5px; padding:2px 5px; letter-spacing:0.05em;
+    transform:rotate(-8deg);
+  }
+
+  .ticket .body{
+    flex:1; padding:14px 16px; display:flex; flex-direction:column; gap:6px;
+  }
+  .ticket .stream-tag{
+    font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em;
+    color:var(--coral);
+  }
+  .ticket h3{ font-size:1.02rem; color:var(--ink); line-height:1.3; }
+  .ticket .desc{ font-size:0.82rem; color:#666; line-height:1.4; }
+  .play-btn{
+    align-self:flex-start; margin-top:8px;
+    background:var(--coral); color:#fff; border:none;
+    font-weight:700; font-size:0.78rem;
+    padding:8px 16px; border-radius:999px; cursor:pointer;
+    display:flex; align-items:center; gap:6px;
+    transition:background .15s ease;
+    text-decoration:none;
+  }
+  .play-btn:hover{ background:#c25884; }
+  .play-btn svg{ width:12px; height:12px; }
+
+  .actions{
+    display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;
+  }
+  .actions .play-btn{ margin-top:0; }
+  .icon-btn{
+    background:var(--card); border:1px solid var(--line); color:var(--ink);
+    width:34px; height:34px; border-radius:999px; cursor:pointer;
+    font-size:1rem; line-height:1; display:flex; align-items:center; justify-content:center;
+    transition:all .15s ease; flex:0 0 auto;
+  }
+  .icon-btn:hover{ border-color:var(--coral); }
+  .icon-btn.active{ background:var(--coral); color:#fff; border-color:var(--coral); }
+  .copy-note{
+    font-size:0.7rem; color:var(--sage); font-weight:700; margin-top:6px;
+  }
+  .script-text{
+    display:none; margin-top:10px; padding:10px 12px;
+    background:#FBF2EE; border:1px solid var(--line); border-radius:10px;
+    font-size:0.8rem; line-height:1.7; color:#444;
+  }
+  .script-text.open{ display:block; }
+  .empty-msg{
+    color:#888; font-size:0.9rem; padding:20px 4px; text-align:center;
+    grid-column:1/-1;
+  }
+
+  /* ====== ADMIN CONSOLE ====== */
+  .admin-wrap{ max-width:1100px; margin:0 auto; padding:22px 18px 40px; }
+
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px; margin-bottom:20px;
+  }
+  .stat-card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px; display:flex; align-items:center; gap:12px;
+    box-shadow:0 2px 10px -6px rgba(27,42,74,0.15);
+  }
+  .stat-icon{
+    width:42px; height:42px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.2rem; flex:0 0 auto;
+  }
+  .stat-label{
+    font-size:0.62rem; font-weight:700; letter-spacing:0.08em;
+    color:#888; text-transform:uppercase;
+  }
+  .stat-value{ font-size:1.35rem; font-weight:700; color:var(--ink); font-family:Georgia,serif; }
+
+  .admin-columns{
+    display:grid; grid-template-columns:1.4fr 1fr; gap:18px;
+    align-items:start;
+  }
+  @media (max-width:800px){ .admin-columns{ grid-template-columns:1fr; } }
+
+  .admin-card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:20px; box-shadow:0 2px 10px -6px rgba(27,42,74,0.12);
+  }
+  .admin-card h3{
+    font-size:1.05rem; color:var(--ink); margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .admin-desc{ font-size:0.82rem; color:#666; margin-bottom:14px; line-height:1.5; }
+
+  .admin-card label{
+    display:block; font-size:0.65rem; font-weight:700; letter-spacing:0.06em;
+    color:#888; text-transform:uppercase; margin:12px 0 6px;
+  }
+  .admin-card input, .admin-card select, .admin-card textarea{
+    width:100%; font-size:0.88rem; font-family:inherit;
+    padding:10px 12px; border-radius:8px;
+    border:1px solid var(--line); background:#FBFAF7;
+    color:var(--charcoal); outline:none; resize:vertical;
+  }
+  .admin-card input:focus, .admin-card select:focus, .admin-card textarea:focus{
+    border-color:var(--coral);
+  }
+  .form-row{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px;
+  }
+  .deploy-btn{
+    margin-top:18px; width:100%;
+    background:var(--coral); color:#fff; border:none;
+    font-weight:700; font-size:0.9rem;
+    padding:12px 16px; border-radius:10px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:background .15s ease;
+  }
+  .deploy-btn:hover{ background:#c25884; }
+  .deploy-note{
+    margin-top:10px; font-size:0.8rem; font-weight:600; color:var(--sage);
+    text-align:center;
+  }
+
+  .admin-talk-list{ margin-top:10px; display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto; }
+  .admin-talk-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:#FBFAF7; border:1px solid var(--line); border-radius:8px;
+    padding:8px 12px; font-size:0.8rem;
+  }
+  .admin-talk-row .at-info{ overflow:hidden; }
+  .admin-talk-row .at-title{ font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .admin-talk-row .at-meta{ font-size:0.7rem; color:#888; }
+  .admin-talk-row button{
+    flex:0 0 auto; background:none; border:1px solid var(--line); border-radius:6px;
+    color:#c0392b; cursor:pointer; font-size:0.72rem; padding:4px 8px;
+  }
+  .admin-talk-row button:hover{ border-color:#c0392b; }
+  .admin-empty{ font-size:0.8rem; color:#999; text-align:center; padding:14px 0; }
+
+  .qr-output{
+    margin-top:16px; border:1px dashed var(--line); border-radius:12px;
+    min-height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; color:#aaa; font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-align:center;
+    padding:16px;
+  }
+  .qr-output img{ width:180px; height:180px; border-radius:8px; }
+  .qr-output .qr-link{ font-size:0.7rem; color:var(--coral); word-break:break-all; font-weight:600; letter-spacing:normal; }
+
+  /* ====== FOOTER ====== */
+  footer{
+    text-align:center; padding:28px 18px; font-size:0.75rem; color:#999;
+  }
+  footer span{ color:var(--coral); font-weight:700; }
+
+  @media (max-width:480px){
+    .hero h1{ font-size:1.55rem; }
+    .ticket{ flex-direction:row; }
+    .ticket .stub{ flex:0 0 64px; }
+    .ticket .stub .mins{ font-size:1.2rem; }
+  }
+</style>
+</head>
+<body>
+<section class="hero">
+  <button class="admin-link" id="adminToggle" type="button">⚙ <span id="adminLinkText">अॅडमिन</span></button>
+  <div class="crest">
+    <span style="font-size:2.4rem;">👶</span>
+  </div>
+  <h1 id="appTitle">अंकुर वाणी</h1>
+  <p class="tagline-sub" id="appTagline">प्रेमाने जपा, आनंदाने वाढवा</p>
+  <div class="lang-toggle">
+    <button type="button" class="lang-btn active" data-lang="mr">मराठी</button>
+    <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+  </div>
+</section>
+
+<div class="disclaimer" id="disclaimerBox">
+  <span id="disclaimerText">⚠️ सूचना: हे सर्व पॉडकास्ट्स सामान्य माहितीसाठी तयार केलेले मूळ (AI-निर्मित) ऑडिオ कंटेंट आहेत. हे वैद्यकीय सल्ल्याचा पर्याय नाहीत. तुमच्या बाळाच्या आरोग्य, आहार व लसीकरणाच्या तारखांविषयी नेहमी बालरोगतज्ज्ञ, डॉक्टर किंवा अंगणवाडी/आरोग्य केंद्राचा सल्ला घ्या. आवाज हा डिव्हाइसच्या टेक्स्ट-टू-स्पीच सुविधेद्वारे तयार होतो.</span>
+</div>
+
+<main id="studentView">
+
+<div class="search-bar">
+  <input type="search" id="searchInput" placeholder="🔍 पॉडकास्ट शोधा... (उदा. लसीकरण, स्तनपान, झोप)" />
+</div>
+
+<h2 class="streams-heading" id="streamsHeading">विषय निवडा</h2>
+
+<div class="stream-list" id="streamList">
+  </div>
+
+<div class="section" id="talksSection" style="display:none;">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow" id="talksEyebrow">विषय</div>
+      <h2 id="talksTitle">पॉडकास्ट</h2>
+    </div>
+    <button class="chip" id="backBtn">← सर्व विषय</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+</main>
+
+
+<section id="adminView" style="display:none;">
+  <div class="admin-wrap">
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(58,46,77,0.08); color:var(--ink);">👩‍🍼</div>
+        <div>
+          <div class="stat-label">एकूण माता वापरकर्त्या</div>
+          <div class="stat-value" id="statListeners">0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(214,115,154,0.12); color:var(--coral);">🎙️</div>
+        <div>
+          <div class="stat-label">प्रकाशित पॉडकास्ट</div>
+          <div class="stat-value" id="statModules">0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(143,166,142,0.18); color:var(--sage);">▦</div>
+        <div>
+          <div class="stat-label">QR कोड स्कॅन संख्या</div>
+          <div class="stat-value" id="statQR">0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(143,120,200,0.15); color:#8E7BCF;">🕒</div>
+        <div>
+          <div class="stat-label">एकूण ऐकलेले तास</div>
+          <div class="stat-value" id="statTokens">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-columns">
+      <div class="admin-card">
+        <h3>📤 नवीन पॉडकास्ट जोडा</h3>
+
+        <label>शीर्षक (मराठी)</label>
+        <input type="text" id="aTitleMr" placeholder="उदा. बाळाची मालिश व त्वचेची काळजी">
+
+        <label>शीर्षक (हिंदी)</label>
+        <input type="text" id="aTitleHi" placeholder="उदा. बच्चे की मालिश और त्वचा की देखभाल">
+
+        <div class="form-row">
+          <div>
+            <label>विषय गट</label>
+            <select id="aStream"></select>
+          </div>
+          <div>
+            <label>कालावधी (मिनिटे)</label>
+            <input type="number" id="aDuration" min="1" max="30" value="2">
+          </div>
+        </div>
+
+        <label>थोडक्यात माहिती (मराठी)</label>
+        <textarea id="aDescMr" rows="2" placeholder="एका ओळीत माहिती..."></textarea>
+
+        <label>थोडक्यात माहिती (हिंदी)</label>
+        <textarea id="aDescHi" rows="2" placeholder="एक पंक्ति में जानकारी..."></textarea>
+
+        <label>पूर्ण स्क्रिप्ट (मराठी) — हीच ऐकवली जाईल</label>
+        <textarea id="aScriptMr" rows="4" placeholder="ताई, ... (संपूर्ण मजकूर इथे लिहा)"></textarea>
+
+        <label>पूर्ण स्क्रिप्ट (हिंदी)</label>
+        <textarea id="aScriptHi" rows="4" placeholder="दीदी, ... (पूरा टेक्स्ट यहाँ लिखें)"></textarea>
+
+        <button class="deploy-btn" id="deployBtn" type="button">🚀 पॉडकास्ट प्रकाशित करा</button>
+        <div class="deploy-note" id="deployNote" style="display:none;"></div>
+
+        <h3 style="margin-top:26px;">📋 प्रकाशित केलेले पॉडकास्ट</h3>
+        <div id="adminTalkList" class="admin-talk-list"></div>
+      </div>
+
+      <div class="admin-card">
+        <h3>▦ QR कोड स्टुडिओ</h3>
+        <p class="admin-desc">संपूर्ण अॅपसाठी किंवा एका विशिष्ट विषयासाठी QR कोड तयार करा — रुग्णालय, प्राथमिक आरोग्य केंद्र किंवा अंगणवाडीमध्ये लावण्यासाठी.</p>
+
+        <label>QR कोड कशासाठी हवा?</label>
+        <select id="qrScope"></select>
+
+        <button class="deploy-btn" id="qrGenBtn" type="button">🔄 QR कोड तयार करा</button>
+
+        <div class="qr-output" id="qrOutput">
+          <span>QR कोड — येथे दिसेल</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <span>अंकुर वाणी</span> — आई आणि बाळाच्या आरोग्यासाठी, प्रेमाने तयार केलेली माहिती
+</footer>
+
+
+
+<script>
+/* ===================== UI STRINGS (मराठी / हिंदी) ===================== */
+const UI = {
+  mr:{
+    appTitle:"अंकुर वाणी", appTagline:"प्रेमाने जपा, आनंदाने वाढवा",
+    disclaimer:"⚠️ सूचना: हे सर्व पॉडकास्ट्स सामान्य माहितीसाठी तयार केलेले मूळ (AI-निर्मित) ऑडिओ कंटेंट आहेत. हे वैद्यकीय सल्ल्याचा पर्याय नाहीत. तुमच्या बाळाच्या आरोग्य, आहार व लसीकरणाच्या तारखांविषयी नेहमी बालरोगतज्ज्ञ, doctor किंवा अंगणवाडी/आरोग्य केंद्राचा सल्ला घ्या. आवाज हा डिव्हाइसच्या टेक्स्ट-टू-स्पीच सुविधेद्वारे तयार होतो.",
+    searchPlaceholder:"🔍 पॉडकास्ट शोधा... (उदा. लसीकरण, स्तनपान, झोप)",
+    streamsHeading:"विषय निवडा", saved:"जतन केलेले",
+    backBtn:"← सर्व विषय", talksLabel:"पॉडकास्ट",
+    play:"ऐका", playing:"थांबवा", showText:"मजकूर वाचा", hideText:"मजकूर लपवा",
+    save:"जतन करा", saved2:"जतन केले", share:"शेअर करा", copied:"लिंक कॉपी झाली!",
+    min:"मिनिटे", searchResultsFor:"साठी शोध परिणाम",
+    noResults:"काहीही सापडले नाही. वेगळा शब्द वापरून पाहा.",
+    noSaved:"अजून कोणताही पॉडकास्ट जतन केलेला नाही. ☆ बटण दाबून तो येथे जतन करा.",
+    adminText:"अॅडमिन", studentText:"मातांचा व्यू",
+    voiceNote:"🎧 आवाज तुमच्या डिव्हाइसच्या टेक्स्ट-टू-स्पीच सुविधेनुसार बदलू शकतो."
+  },
+  hi:{
+    appTitle:"अंकुर वाणी", appTagline:"प्रेम से सहेजें, खुशी से बड़ा करें",
+    disclaimer:"⚠️ सूचना: ये सभी पॉडकास्ट सामान्य जानकारी के लिए बनाए गए मूल (AI-जनित) ऑडियो कंटेंट हैं। ये डॉक्टरी सलाह का विकल्प नहीं हैं। अपने बच्चे के स्वास्थ्य, आहार और टीकाकरण की तारीखों के बारे में हमेशा बाल रोग विशेषज्ञ, डॉक्टर या आंगनवाड़ी/स्वास्थ्य केंद्र की सलाह लें। आवाज़ डिवाइस की टेक्स्ट-टू-स्पीच सुविधा से बनती है।",
+    searchPlaceholder:"🔍 पॉडकास्ट खोजें... (जैसे टीकाकरण, स्तनपान, नींद)",
+    streamsHeading:"विषय चुनें", saved:"सेव किए गए",
+    backBtn:"← सभी विषय", talksLabel:"पॉडकास्ट",
+    play:"सुनें", playing:"रोकें", showText:"टेक्स्ट पढ़ें", hideText:"टेक्स्ट छुपाएं",
+    save:"सेव करें", saved2:"सेव किया", share:"शेयर करें", copied:"लिंक कॉपी हो गई!",
+    min:"मिनट", searchResultsFor:"के लिए खोज परिणाम",
+    noResults:"कुछ नहीं मिला। कोई दूसरा शब्द आज़माएं।",
+    noSaved:"अभी तक कोई पॉडकास्ट सेव नहीं किया है। ☆ बटन दबाकर यहाँ सेव करें।",
+    adminText:"एडमिन", studentText:"माताओं का व्यू",
+    voiceNote:"🎧 आवाज़ आपके डिवाइस की टेक्स्ट-टू-स्पीच सुविधा पर निर्भर करती है।"
+  }
+};
+
+/* ===================== DATA: मूळ पॉडकास्ट्स (15) ===================== */
+const TALKS = [
+  // 👶 नवजात काळजी
+  { stream:"newborn", duration:2,
+    titleMr:"नवजात बाळाची पहिली काळजी (पहिला आठवडा)",
+    titleHi:"नवजात शिशु की पहली देखभाल (पहला हफ्ता)",
+    descMr:"पहिल्या आठवड्यात बाळाची झोप, स्तनपान आणि ऊब कशी जपावी.",
+    descHi:"पहले हफ्ते में नींद, स्तनपान और गर्माहट का ध्यान कैसे रखें।",
+    scriptMr:"ताई, अभिनंदन! तुमच्या आयुष्यात एक नवीन, सुंदर पर्व सुरू झालं आहे. पहिल्या आठवड्यात बाळ खूप झोपतं — दिवसातून १६ ते १८ तास. हे अगदी सामान्य आहे, काळजी करू नका. बाळाला दर दोन ते तीन तासांनी स्तनपान द्यावं, अगदी रात्रीही. बाळाचं शरीर अजून नवीन वातावरणाशी जुळवून घेत असतं, त्यामुळे थंडीपासून त्याला जपा — डोकं, हात, पाय झाकलेले असू द्या. आंघोळ रोज गरजेची नाही; ओल्या कापडाने हळुवार स्वच्छ करणं पुरेसं आहे. लक्षात ठेवा — तुम्ही एकट्या नाही आहात. तुमचं शरीरही या नऊ महिन्यांनंतर विश्रांतीची मागणी करतंय. म्हणून, स्वतःलाही थोडा वेळ द्या. घरातल्या मोठ्यांची, नर्सची मदत घ्या. हळूहळू, प्रेमाने — तुम्ही आणि तुमचं बाळ दोघंही या नवीन प्रवासात रुळून जाल.",
+    scriptHi:"दीदी, बहुत-बहुत बधाई! आपकी ज़िंदगी में एक नया, सुंदर अध्याय शुरू हुआ है। पहले हफ्ते में बच्चा बहुत सोता है — दिन में 16 से 18 घंटे। यह बिलकुल सामान्य है, घबराइए नहीं। बच्चे को हर दो-तीन घंटे में स्तनपान कराएं, रात में भी। बच्चे का शरीर अभी नए माहौल के साथ तालमेल बना रहा है, इसलिए उसे ठंड से बचाएं — सिर, हाथ, पैर ढके रहें। रोज़ नहाना ज़रूरी नहीं; गीले कपड़े से धीरे-धीरे साफ करना काफी है। याद रखें — आप अकेली नहीं हैं। नौ महीनों के बाद आपके शरीर को भी आराम चाहिए। तो खुद के लिए भी थोड़ा समय निकालें। घर के बड़ों और नर्स की मदद लें। धीरे-धीरे, प्रेम से — आप और आपका बच्चा दोनों इस नए सफर में सहज हो जाएंगे।"
+  },
+  { stream:"newborn", duration:2,
+    titleMr:"नाळ व कावीळीची काळजी",
+    titleHi:"नाल और पीलिया की देखभाल",
+    descMr:"नाळ सुकण्याची प्रक्रिया आणि नवजात कावीळ — कधी काळजी करावी.",
+    descHi:"नाल सूखने की प्रक्रिया और नवजात पीलिया — कब चिंता करें।",
+    scriptMr:"बाळाच्या पोटावरची नाळ साधारण ७ ते १० दिवसांत आपोआप सुकून पडते. तोपर्यंत ती जागा कोरडी आणि स्वच्छ ठेवा — त्यावर पावडर किंवा तेल लावू नका. डायपर नाळेच्या खालून बांधा, जेणेकरून ती जागा हवेशीर राहील. आता, कावीळ — अनेक नवजात बाळांच्या त्वचेचा, डोळ्यांचा रंग जन्मानंतर २-३ दिवसांत किंचित पिवळसर होतो. ही सौम्य कावीळ साधारणपणे एका आठवड्यात स्वतःहून कमी होते. पण जर पिवळेपणा वाढत गेला, बाळ सुस्त झालं, किंवा दूध पीत नसेल, तर लगेच डॉक्टरांना दाखवा. ताई, घाबरण्याची गरज नाही — फक्त लक्ष ठेवा. तुमचं निरीक्षण हीच तुमच्या बाळाची सर्वात मोठी सुरक्षा आहे.",
+    scriptHi:"बच्चे के पेट पर मौजूद नाल लगभग 7 से 10 दिनों में खुद ही सूखकर गिर जाती है। तब तक उस जगह को सूखा और साफ रखें — उस पर पाउडर या तेल न लगाएं। डायपर नाल के नीचे से बांधें, ताकि वह जगह हवादार रहे। अब बात करते हैं पीलिया की — कई नवजात बच्चों की त्वचा और आंखों का रंग जन्म के 2-3 दिन बाद थोड़ा पीला हो जाता है। यह हल्का पीलिया सामान्यतः एक हफ्ते में खुद ठीक हो जाता है। लेकिन अगर पीलापन बढ़ता जाए, बच्चा सुस्त लगे, या दूध न पिए, तो तुरंत डॉक्टर को दिखाएं। दीदी, घबराने की ज़रूरत नहीं — सिर्फ नज़र रखें। आपका ध्यान ही आपके बच्चे की सबसे बड़ी सुरक्षा है।"
+  },
+
+  // 🍼 स्तनपान व आहार
+  { stream:"feeding", duration:2,
+    titleMr:"स्तनपानाचे महत्त्व आणि योग्य पद्धत",
+    titleHi:"स्तनपान का महत्व और सही तरीका",
+    descMr:"चीक, योग्य पकड आणि पहिले सहा महिने फक्त आईचं दूध.",
+    descHi:"खीस, सही पकड़ और पहले छह महीने सिर्फ मां का दूध।",
+    scriptMr:"आईचं पहिलं दूध, ज्याला 'चीक' म्हणतात, हे बाळासाठी अमृतासारखं आहे. यात रोगप्रतिकारशक्ती वाढवणारे घटक भरपूर असतात. स्तनपान देताना बाळाचं तोंड फक्त स्तनाग्रावर नाही, तर आजूबाजूच्या भागावरही पूर्णपणे असावं — यामुळे बाळाला दूध सहज मिळतं आणि तुम्हाला त्रास होत नाही. सुरुवातीला दुखणं किंवा अवघड वाटणं स्वाभाविक आहे; पण योग्य पद्धत शिकल्यावर ते सोपं होतं. पहिले सहा महिने फक्त आईचं दूध पुरेसं आहे — पाणीही द्यायची गरज नाही. लक्षात घ्या, प्रत्येक आईचं शरीर वेगळं असतं, आणि दूध येण्याचं प्रमाणही वेगळं असू शकतं. स्वतःवर विश्वास ठेवा, संयम ठेवा. गरज वाटली तर लॅक्टेशन कन्सल्टंट किंवा अंगणवाडी सेविकेची मदत घ्या.",
+    scriptHi:"मां का पहला दूध, जिसे 'खीस' कहते हैं, बच्चे के लिए अमृत समान है। इसमें रोग प्रतिरोधक क्षमता बढ़ाने वाले तत्व भरपूर होते हैं। स्तनपान कराते समय बच्चे का मुंह सिर्फ निप्पल पर नहीं, बल्कि उसके आसपास के हिस्से पर भी पूरी तरह होना चाहिए — इससे बच्चे को दूध आसानी से मिलता है और आपको दर्द नहीं होता। शुरुआत में दर्द या असहजता महसूस होना सामान्य है; लेकिन सही तरीका सीखने पर यह आसान हो जाता है। पहले छह महीने सिर्फ मां का दूध काफी है — पानी देने की भी ज़रूरत नहीं। याद रखें, हर मां का शरीर अलग होता है, और दूध आने की मात्रा भी अलग हो सकती है। खुद पर भरोसा रखें, धीरज रखें। ज़रूरत लगे तो लैक्टेशन काउंसलर या आंगनवाड़ी सेविका से मदद लें।"
+  },
+  { stream:"feeding", duration:2,
+    titleMr:"ढेकर व पोटदुखीचा त्रास (कोलिक)",
+    titleHi:"डकार और पेट दर्द (कॉलिक)",
+    descMr:"ढेकर देण्याची पद्धत आणि संध्याकाळचं रडणं (कोलिक) कसं हाताळावं.",
+    descHi:"डकार दिलाने का तरीका और शाम का रोना (कॉलिक) कैसे संभालें।",
+    scriptMr:"दूध पिऊन झाल्यावर बाळाला खांद्यावर घेऊन हळुवार थोपटा — यामुळे पोटात गेलेली हवा ढेकराच्या रूपात बाहेर पडते आणि बाळाला आराम मिळतो. काही बाळं संध्याकाळच्या वेळी खूप रडतात, पाय पोटाकडे ओढतात — याला 'कोलिक' म्हणतात. हे साधारण तीन महिन्यांपर्यंत होऊ शकतं आणि हळूहळू कमी होतं. अशा वेळी बाळाला हलकेच झुलवा, पोटावर हळू हाताने मसाज करा, किंवा पायांची सायकलिंग करा. ताई, हे रडणं तुमच्या काळजीची कमी नाही — हे फक्त बाळाच्या पचनसंस्थेच्या वाढीचा एक भाग आहे. स्वतःला दोष देऊ नका. जर रडणं खूप जास्त असेल, उलट्या होत असतील, किंवा ताप असेल, तर डॉक्टरांचा सल्ला घ्या.",
+    scriptHi:"दूध पीने के बाद बच्चे को कंधे पर लेकर धीरे से थपथपाएं — इससे पेट में गई हवा डकार के रूप में बाहर निकलती है और बच्चे को आराम मिलता है। कुछ बच्चे शाम के समय बहुत रोते हैं, पैर पेट की तरफ खींचते हैं — इसे 'कॉलिक' कहते हैं। यह आमतौर पर तीन महीने तक हो सकता है और धीरे-धीरे कम हो जाता है। ऐसे समय बच्चे को हल्के से झुलाएं, पेट पर धीरे हाथ से मसाज करें, या पैरों की साइकलिंग कराएं। दीदी, यह रोना आपकी देखभाल में कमी नहीं है — यह बस बच्चे के पाचन तंत्र के विकास का हिस्सा है। खुद को दोष न दें। अगर रोना बहुत ज़्यादा हो, उल्टी हो, या बुखार हो, तो डॉक्टर की सलाह लें।"
+  },
+  { stream:"feeding", duration:2,
+    titleMr:"6 महिने: घनपदार्थांची सुरुवात",
+    titleHi:"6 महीने: ठोस आहार की शुरुआत",
+    descMr:"पहिला घनपदार्थ कसा द्यावा, अॅलर्जीची काळजी आणि जेवणाची सवय.",
+    descHi:"पहला ठोस आहार कैसे दें, एलर्जी का ध्यान और खाने की आदत।",
+    scriptMr:"साधारण सहा महिन्यांनंतर, फक्त आईच्या दुधासोबत आता घनपदार्थांची सुरुवात करायची वेळ येते. सुरुवात नेहमी एका वेळी एकाच पदार्थाने करा — जसं की मऊ शिजवलेली डाळ-तांदुळाची पेज, मऊ केळी, किंवा भाज्यांची प्युरी. नवीन पदार्थ दिल्यानंतर २-३ दिवस वाट पाहा — कुठली अॅलर्जी होते का ते बघा. मीठ, साखर, मसाले या वयात अजिबात गरजेचे नाहीत; बाळाची चव संवेदना अजून विकसित होत आहे. आईचं दूध एक वर्षापर्यंत, किंवा त्याहून जास्त काळ चालू ठेवणं उत्तम. सुरुवातीला बाळ नवीन चव नाकारेल, चेहरा वेडावाकडा करेल — हे सामान्य आहे, हट्ट करू नका, पुन्हा प्रयत्न करत राहा. जेवणाची वेळ आनंदाची, दबावाची नसावी. हळूहळू, ताई — तुमचं बाळ नवीन जगाची चव शिकेल.",
+    scriptHi:"लगभग ख्याल महीने के बाद, मां के दूध के साथ-साथ अब ठोस आहार शुरू करने का समय आता है। शुरुआत हमेशा एक बार में एक ही चीज़ से करें — जैसे मुलायम पकी हुई दाल-चावल की खिचड़ी, मुलायम केला, या सब्ज़ियों की प्यूरी। नया खाना देने के बाद 2-3 दिन रुकें — देखें कि कोई एलर्जी तो नहीं हो रही। नमक, चीनी, मसाले इस उम्र में बिल्कुल ज़रूरी नहीं हैं; बच्चे की स्वाद इंद्रियां अभी विकसित हो रही हैं। मां का दूध एक साल तक, या उससे ज़्यादा समय तक जारी रखना बेहतर है। शुरुआत में बच्चा नया स्वाद मुंह से निकाल देगा, मुंह बनाएगा — यह सामान्य है, ज़बरदस्ती न करें, फिर से कोशिश करते रहें। खाने का समय खुशी का हो, दबाव का नहीं। धीरे-धीरे, दीदी — आपका बच्चा नई दुनिया का स्वाद सीख जाएगा।"
+  },
+
+  // 💉 लसीकरण
+  { stream:"vaccine", duration:2,
+    titleMr:"जन्मानंतरचे लसीकरण",
+    titleHi:"जन्म के समय का टीकाकरण",
+    descMr:"BCG, OPV-0, हेपेटायटिस-B — जन्माच्या वेळी दिल्या जाणाऱ्या लसी.",
+    descHi:"BCG, OPV-0, हेपेटाइटिस-B — जन्म के समय दिए जाने वाले टीके।",
+    scriptMr:"बाळाच्या जन्मानंतर लगेच, साधारण २४ तासांच्या आत, three महत्त्वाच्या लसी दिल्या जातात — BCG म्हणजे क्षयरोगापासून बचाव, OPV-0 म्हणजे पोलिओचा पहिला डोस, आणि हेपेटायटिस-B चा पहिला डोस. ही लसीकरणं बाळाच्या भविष्यातील आरोग्यासाठी एक मजबूत पाया घालतात. साधारणपणे या लसी हॉस्पिटलमध्येच, प्रसूतीनंतर लगेच दिल्या जातात. लस दिल्यानंतर त्या जागी थोडी सूज किंवा लालसरपणा येऊ शकतो — हे सामान्य आहे आणि एक-दोन दिवसांत कमी होतं. ताई, लसीकरण कार्ड जपून ठेवा — हे कार्ड पुढच्या प्रत्येक भेटीसाठी, शाळेच्या प्रवेशासाठीही महत्त्वाचं असतं. कोणतीही शंका असल्यास हॉस्पिटलमधील नर्स किंवा डॉक्टरांना जरूर विचारा.",
+    scriptHi:"बच्चे के जन्म के तुरंत बाद, लगभग 24 घंटों के भीतर, तीन महत्वपूर्ण टीके दिए जाते हैं — BCG यानी टीबी से बचाव, OPV-0 यानी पोलियो की पहली डोज़, और हेपेटाइटिस-B की पहली डोज़। ये टीके बच्चे के भविष्य के स्वास्थ्य की मजबूत बुनियाद रखते हैं। आमतौर पर ये टीके हॉस्पिटल में ही, डिलीवरी के बाद दिए जाते हैं। टीका लगने के बाद उस जगह थोड़ी सूजन या लालिमा हो सकती है — यह सामान्य है और एक-दो दिन में ठीक हो जाती है। दीदी, टीकाकरण कार्ड सुरक्षित रखें — यह कार्ड आगे हर विज़िट और स्कूल एडमिशन के लिए भी ज़रूरी होता है। कोई भी शंका हो तो हॉस्पिटल की नर्स या डॉक्टर से ज़रूर पूछें।"
+  },
+  { stream:"vaccine", duration:3,
+    titleMr:"6 ते 14 आठवडे लसीकरण वेळापत्रक",
+    titleHi:"6 से 14 हफ्ते का टीकाकरण शेड्यूल",
+    descMr:"पेंटाव्हॅलंट, रोटाव्हायरस, IPV — 6,10,14 आठवड्यांचं वेळापत्रक.",
+    descHi:"पेंटावैलेंट, रोटावायरस, IPV — 6,10,14 हफ्ते का शेड्यूल।",
+    scriptMr:"बाळ ६ आठवड्यांचं झालं की लसीकरणाचा दुसरा महत्त्वाचा टप्पा सुरू होतो. ६, १०, आणि १४ आठवड्यांच्या वयात — पेंटाव्हॅलंट लस म्हणजे डिप्थीरिया, डांग्या खोकला, धनुर्वात, हिपॅटायटिस-B आणि हिब विरुद्ध, OPV चे पुढचे डोस, रोटाव्हायरस लस म्हणजे जुलाबापासून बचाव, आणि IPV अशा अनेक लसी दिल्या जातात. एका भेटीत एकाच वेळी अनेक injections बघून अनेक आई-बाबा घाबरतात — पण हे पूर्णपणे सुरक्षित आहे आणि शास्त्रोक्त वेळापत्रकानुसार ठरवलेलं आहे. लस दिल्यानंतर बाळाला थोडा ताप येऊ शकतो — अशा वेळी डॉक्टरांच्या सल्ल्याने पॅरासिटामॉल देता येते. ताई, या भेटी चुकवू नका — वेळेवर लसीकरण हीच तुमच्या बाळाच्या सुरक्षित भविष्याची सर्वात मोठी गुंतवणूक आहे.",
+    scriptHi:"बच्चा 6 हफ्ते का होते ही टीकाकरण का दूसरा महत्वपूर्ण चरण शुरू होता है। 6, 10, और 14 हफ्ते की उम्र में — पेंटावैलेंट टीका यानी डिप्थीरिया, काली खांसी, टिटनेस, हेपेटाइटिस-B और हिब के खिलाफ, OPV की अगली डोज़, रोटावायरस टीका यानी दस्त से बचाव, और IPV जैसे कई टीके दिए जाते हैं। एक ही विज़िट में इतने इंजेक्शन देखकर कई माता-पिता घबरा जाते हैं — लेकिन यह पूरी तरह सुरक्षित है और वैज्ञानिक शेड्यूल के अनुसार तय किया गया है। टीका लगने के बाद बच्चे को थोड़ा बुखार आ सकता है — ऐसे में डॉक्टर की सलाह से पैरासिटामोल दिया जा सकता है। दीदी, ये विज़िट न छोड़ें — समय पर टीकाकरण ही आपके बच्चे के सुरक्षित भविष्य का सबसे बड़ा निवेश है।"
+  },
+  { stream:"vaccine", duration:2,
+    titleMr:"9-12 महिने लसीकरण व व्हिटॅमिन-A",
+    titleHi:"9-12 महीने टीकाकरण और विटामिन-A",
+    descMr:"गोवर-रुबेला लस आणि व्हिटॅमिन-A — एक वर्षाच्या आधीची महत्त्वाची भेट.",
+    descHi:"खसरा-रूबेला टीका और विटामिन-A — एक साल से पहले की ज़रूरी विज़िट।",
+    scriptMr:"बाळ ९ महिन्यांचं झालं की एक महत्त्वाची लस येते — गोवर-रुबेला म्हणजे MR चा पहिला डोस, आणि त्याच वेळी व्हिटॅमिन-A चा पहिला डोस दिला जातो. काही भागांत जॅपनीज एन्सेफलायटिस म्हणजे JE ची लसही या वयात दिली जाते. गोवर हा एक गंभीर आजार आहे जो लसीमुळे टाळता येतो — त्यामुळे ही लस वेळेवर देणं खूप महत्त्वाचं आहे. व्हिटॅमिन-A चे डोस दर सहा महिन्यांनी, पाच वर्षांपर्यंत दिले जातात — यामुळे डोळ्यांचं आरोग्य आणि रोगप्रतिकारशक्ती सुधारते. ताई, या वयात बाळ खूप हालचाल करायला लागतं — रांगणं, उभं राहणं — त्यामुळे लसीकरणाच्या भेटीचं वेळापत्रक लिहून ठेवा, विसरू नका. तुमच्या जवळच्या अंगणवाडी किंवा प्राथमिक आरोग्य केंद्रात ही लसीकरणं मोफत उपलब्ध असतात.",
+    scriptHi:"बच्चा 9 महीने का होते ही एक महत्वपूर्ण टीका आता है — खसरा-रूबेला यानी MR की पहली डोज़, और साथ ही विटामिन-A की पहली डोज़ दी जाती है। कुछ क्षेत्रों में जापानी इंसेफेलाइटिस यानी JE का टीका भी इस उम्र में दिया जाता है। खसरा एक गंभीर बीमारी है जिसे टीके से रोका जा सकता है — इसलिए यह टीका समय पर देना बहुत ज़रूरी है। विटामिन-A की डोज़ हर छह महीने में, पांच साल तक दी जाती है — इससे आंखों की सेहत और रोग प्रतिरोधक क्षमता बेहतर होती है। दीदी, इस उम्र में बच्चा बहुत हलचल करने लगता है — रेंगना, खड़ा होना — इसलिए टीकाकरण की विज़िट का शेड्यूल लिख कर रखें, भूलें नहीं। आपके पास के आंगनवाड़ी या प्राइमरी हेल्थ सेंटर में ये टीके मुफ्त उपलब्ध होते हैं।"
+  },
+  { stream:"vaccine", duration:3,
+    titleMr:"संपूर्ण लसीकरण वेळापत्रक (0-2 वर्षे)",
+    titleHi:"पूरा टीकाकरण शेड्यूल (0-2 साल)",
+    descMr:"0 ते 2 वर्षांपर्यंतचं संपूर्ण लसीकरण वेळापत्रक — एका दृष्टीक्षेपात.",
+    descHi:"0 से 2 साल तक का पूरा टीकाकरण शेड्यूल — एक नज़र में।",
+    scriptMr:"चला, संपूर्ण लसीकरण वेळापत्रकाचा थोडक्यात आढावा घेऊ — जेणेकरून तुम्हाला एक स्पष्ट चित्र मिळेल. जन्माच्या वेळी: BCG, OPV-0, हेपेटायटिस-B पहिला डोस. ६, १०, १४ आठवड्यांना: पेंटाव्हॅलंट, OPV, रोटाव्हायरस, IPV — हे तीन-तीन डोस. ९ ते १२ महिन्यांना: गोवर-रुबेला पहिला डोस, व्हिटॅमिन-A. १६ ते २४ महिन्यांना: गोवर-रुबेला दुसरा डोस, DPT आणि OPV चे बूस्टर डोस. आणि पाच-सहा वर्षांच्या वयात DPT चा दुसरा बूस्टर दिला जातो. ताई, हे वेळापत्रक लक्षात ठेवण्याचा सोपा मार्ग म्हणजे — तुमच्या जवळच्या अंगणवाडी किंवा आरोग्य केंद्राशी संपर्कात राहा, ते तुम्हाला आठवण करून देतील. लसीकरण कार्ड कायम जवळ ठेवा. आणि सर्वात महत्त्वाचं — हे वेळापत्रक सरकारी योजनेनुसार बदलू शकतं, त्यामुळे नेमक्या तारखा आणि डोससाठी तुमच्या डॉक्टरांचा किंवा आरोग्य केंद्राचा सल्ला अंतिम मानावा.",
+    scriptHi:"आइए, पूरे टीकाकरण शेड्यूल का संक्षिप्त ओवरव्यू लेते हैं — ताकि आपको एक स्पष्ट तस्वीर मिले। जन्म के समय: BCG, OPV-0, हेपेटाइटिस-B पहली डोज़। 6, 10, 14 हफ्तों में: पेंटाvैलेंट, OPV, रोटावायरस, IPV — ये तीन-तीन डोज़। 9 से 12 महीनों में: खसरा-रूबेला पहली डोज़, विटामिन-A। 16 से 24 महीनों में: खसरा-रूबेला दूसरी डोज़, DPT और OPV के बूस्टर डोज़। और Physi-छह साल की उम्र में DPT का दूसरा बूस्टर दिया जाता है। दीदी, इस शेड्यूल को याद रखने का आसान तरीका है — अपने नज़दीकी आंगनवाड़ी या हेल्थ सेंटर के संपर्क में रहें, वे आपको याद दिलाएंगे। टीकाकरण कार्ड हमेशा पास रखें। और सबसे ज़रूरी — यह शेड्यूल सरकारी योजना के अनुसार बदल सकता है, इसलिए सही तारीखों और डोज़ के लिए अपने डॉक्टर या हेल्थ सेंटर की सलाह को अंतिम मानें।"
+  },
+
+  // 🛁 स्वच्छता व झोप
+  { stream:"care", duration:2,
+    titleMr:"बाळाची मालिश व त्वचेची काळजी",
+    titleHi:"बच्चे की मालिश और त्वचा की देखभाल",
+    descMr:"मालिशचे फायदे, योग्य तेल आणि आंघोळीची योग्य वेळ.",
+    descHi:"मालिश के फायदे, सही तेल और नहाने का सही समय।",
+    scriptMr:"बाळाच्या अंगाला रोज हलकीशी मालिश केल्याने रक्ताभिसरण सुधारतं, हाडं-स्नायू मजबूत होतात, आणि आई-बाळामधलं नातं अधिक घट्ट होतं. कोमट खोलीत, स्वच्छ हातांनी, सौम्य तेलाने — खोबरेल किंवा बाळासाठी खास तेल — हळुवार हातांनी मालिश करा. दाब फार जास्त नको. आंघोळ आठवड्यातून २-३ वेळा पुरेशी आहे; रोज आंघोळ केल्यास त्वचा कोरडी होऊ शकते. आंघोळीनंतर बाळाला लगेच कोरड्या, मऊ कापडात गुंडाळा. बाळाच्या त्वचेवर पुरळ, लालसरपणा आला तर घाबरू नका — बहुतेक वेळा हे डायपर बदलण्याची वेळ किंवा सौम्य साबणाचा वापर यामुळे ठीक होतं. ताई, ही मालिशेची वेळ फक्त त्वचेची काळजी नाही — हा एक शांत, प्रेमळ संवादाचा क्षण आहे, जो तुम्ही आणि तुमचं बाळ दोघंही एन्जॉय कराल.",
+    scriptHi:"बच्चे के शरीर की रोज़ हल्की मालिश करने से रक्त संचार बेहतर होता है, हड्डियां-मांसपेशियां मजबूत होती हैं, और मां-बच्चे का रिश्ता और गहरा होता है। गुनगुने कमरे में, साफ हाथों से, हल्के तेल — नारियल तेल या बेबी ऑयल — से धीरे-धीरे मालिश करें। दबाव ज़्यादा न हो। नहाना हफ्ते में 2-3 बार काफी है; रोज़ नहाने से त्वचा रूखी हो सकती है। नहाने के बाद बच्चे को तुरंत सूखे, मुलायम कपड़े में लपेटें। बच्चे की त्वचा पर रैश या लालिमा दिखे तो घबराएं नहीं — ज़्यादातर यह डायपर बदलने के समय या तेज़ साबुन की वजह से होता है और ठीक हो जाता है। दीदी, यह मालिश का समय सिर्फ त्वचा की देखभाल नहीं है — यह एक शांत, प्रेमभरा पल है, जिसे आप और आपका बच्चा दोनों महसूस करेंगे।"
+  },
+  { stream:"care", duration:2,
+    titleMr:"सुरक्षित झोप",
+    titleHi:"सुरक्षित नींद",
+    descMr:"पाठीवर झोपवणं, सुरक्षित पाळणा आणि रात्रीच्या जाग्रणाची तयारी.",
+    descHi:"पीठ पर सुलाना, सुरक्षित पालना और रात की जागरण की तैयारी।",
+    scriptMr:"बाळाची झोप — हा विषय अनेक आई-बाबांसाठी काळजीचा असतो. सुरक्षित झोपेसाठी काही सोपे नियम लक्षात ठेवा: बाळाला नेहमी पाठीवर, चेहरा वरच्या दिशेने झोपवा. गादी घट्ट आणि सपाट असावी; उशी, जाड पांघरूण, खेळणी पाळण्यात ठेवू नका. खोलीचं तापमान आरामदायक ठेवा — खूप गरम कपडे घालण्याची गरज नाही. बाळाला तुमच्याच खोलीत, पण वेगळ्या, सुरक्षित पाळण्यात झोपवणं उत्तम मानलं जातं. रात्री बाळ वारंवार उठतं, हे सामान्य आहे — त्यांची झोपेची सायकल अजून तयार होत असते. ताई, स्वतःच्याही झोपेची काळजी घ्या — बाळ झोपलं असताना तुम्हीही थोडी विश्रांती घ्या. थकवा वाटणं स्वाभाविक आहे, आणि मदत मागणं ही कमजोरी नाही.",
+    scriptHi:"बच्चे की नींद — यह विषय कई माता-पिता के लिए चिंता का कारण होता है। सुरक्षित नींद के लिए कुछ आसान नियम याद रखें: बच्चे को हमेशा पीठ पर, चेहरा ऊपर की तरफ सुलाएं। गद्दा सख्त और सपाट होना चाहिए; तकिया, मोटी रजाई, खिलौने पालने में न रखें। कमरे का तापमान आरामदायक रखें — बहुत ज़्यादा कपड़े पहनाने की ज़रूरत नहीं। बच्चे को आपके ही कमरे में, लेकिन अलग, सुरक्षित पालने में सुलाना बेहतर माना जाता है। रात में बच्चा बार-बार उठता है, यह सामान्य है — उसकी नींद का चक्र अभी बन रहा है। दीदी, अपनी नींद का भी ध्यान रखें — बच्चा सोए तब आप भी थोड़ा आराम करें। थकान महसूस होना स्वाभाविक है, और मदद मांगना कमजोरी नहीं है।"
+  },
+
+  // 📈 वाढ व विकास
+  { stream:"growth", duration:2,
+    titleMr:"0-3 महिने: विकासाचे टप्पे",
+    titleHi:"0-3 महीने: विकास के पड़ाव",
+    descMr:"हसणं, आवाजाला प्रतिसाद आणि मानेची ताकत — पहिले तीन महिने.",
+    descHi:"मुस्कुराना, आवाज़ पर प्रतिक्रिया और गर्दन की ताकत — पहले तीन महीने।",
+    scriptMr:"पहिल्या तीन महिन्यांत बाळामध्ये अनेक छोटे पण महत्त्वाचे बदल दिसतात. पहिल्या महिन्यात बाळ आवाजाकडे वळून पाहतं, तेजस्वी प्रकाशाकडे डोळे फिरवतं. दुसऱ्या महिन्यात बाळ हसायला लागतं — तुमचं पहिलं हसू पाहून तुमचं मन भरून येईल! तिसऱ्या महिन्यात बाळ पोटावर झोपवल्यावर डोकं किंचित उचलण्याचा प्रयत्न करतं, हातपाय जोरात हलवतं, आणि 'गू-गू', 'आ-आ' असे आवाज काढायला लागतं. लक्षात ठेवा — प्रत्येक बाळाची गती वेगळी असते. काही बाळं थोडी आधी, काही थोडी नंतर हे टप्पे गाठतात — आणि हे पूर्णपणे सामान्य आहे. तुलना करू नका. जर बाळ तीन महिन्यांनंतरही आवाजाला अजिबात प्रतिसाद देत नसेल, किंवा डोळ्यांनी पाठलाग करत नसेल, तर डॉक्टरांशी बोला. पण बहुतांश वेळा, ताई — सगळं ठीक असतं.",
+    scriptHi:"पहले तीन महीनों में बच्चे में कई छोटे लेकिन महत्वपूर्ण बदलाव दिखते हैं। पहले महीने में बच्चा आवाज़ की तरफ मुड़कर देखता है, तेज़ रोशनी की तरफ आंखें घुमाता है। दूसरे महीने में बच्चा मुस्कुराने लगता है — उसकी पहली मुस्कान देखकर आपका दिल भर जाएगा! तीसरे महीने में बच्चा पेट के बल लिटाने पर सिर थोड़ा उठाने की कोशिश करता है, हाथ-पैर ज़ोर से हिलाता है, और 'गू-गू', 'आ-आ' जैसी आवाज़ें निकालने लगता है। याद रखें — हर बच्चे की गति अलग होती है। कुछ बच्चे थोड़ा पहले, कुछ थोड़ा बाद में ये पड़ाव पार करते हैं — और यह पूरी तरह सामान्य है। तुलना न करें। अगर तीन महीने बाद भी बच्चा आवाज़ पर बिल्कुल प्रतिक्रिया नहीं देता, या आंखों से पीछा नहीं करता, तो डॉक्टर से बात करें। लेकिन ज़्यादातर समय, दीदी — सब कुछ ठीक होता है।"
+  },
+  { stream:"growth", duration:2,
+    titleMr:"1-2 वर्षे: चालणे आणि बोलणे",
+    titleHi:"1-2 साल: चलना और बोलना",
+    descMr:"पहिली पावलं, पहिले शब्द आणि सुरक्षित घर कसं बनवावं.",
+    descHi:"पहले कदम, पहले शब्द और घर को सुरक्षित कैसे बनाएं।",
+    scriptMr:"एक वर्षाच्या आसपास, बहुतेक बाळं आधार घेऊन उभं राहायला, थोडी पावलं टाकायला शिकतात. काही बाळं ९ महिन्यांतच चालू लागतात, काही १५-१६ महिन्यांपर्यंत वेळ घेतात — दोन्ही सामान्य आहे. भाषेच्या बाबतीत, एक वर्षापर्यंत बाळ 'आई', 'बाबा' सारखे साधे शब्द बोलू शकतं; दीड-दोन वर्षांपर्यंत साध्या सूचना समजायला लागतं, छोटी वाक्यं बोलायला सुरुवात होते. या वयात बाळासोबत सतत बोला, गाणी म्हणा, चित्रांची पुस्तकं दाखवा — हे भाषाविकासासाठी खूप महत्त्वाचं आहे. स्क्रीन टाईम — मोबाईल, टीव्ही — दोन वर्षांपर्यंत टाळणं उत्तम. ताई, या वयात बाळ खूप जिज्ञासू असतं, सगळीकडे हात घालतं — घरातल्या धोकादायक वस्तू, औषधं, प्लग्ज लांब ठेवा. हा टप्पा दमवणारा असतो, पण किती सुंदरही आहे — तुमचं बाळ रोज नवीन काहीतरी शिकतंय!",
+    scriptHi:"एक साल के आसपास, ज़्यादातर बच्चे सहारे से खड़े होना, थोड़े कदम चलना सीख जाते हैं। कुछ बच्चे 9 महीने में ही चलने लगते हैं, कुछ को 15-16 महीने तक समय लगता है — दोनों सामान्य हैं। भाषा के मामले में, एक साल तक बच्चा 'मां', 'बाबा' जैसे आसान शब्द बोल सकता है; डेढ़-दो साल तक आसान निर्देश समझने लगता है, छोटे वाक्य बोलना शुरू करता है। इस उम्र में बच्चे से लगातार बात करें, गाने सुनाएं, तस्वीरों वाली किताबें दिखाएं — यह भाषा विकास के लिए बहुत ज़रूरी है। स्क्रीन टाइम — मोबाइल, टीवी — दो साल तक टालना बेहतर है। दीदी, इस उम्र में बच्चा बहुत जिज्ञासु होता है, हर जगह हाथ डालता है — घर की खतरनाक चीज़ें, दवाइयां, प्लग दूर रखें। यह पड़ाव थका देने वाला है, लेकिन कितना सुंदर भी है — आपका बच्चा हर दिन कुछ नया सीख रहा है!"
+  },
+
+  // 🤒 आजार व काळजी
+  { stream:"illness", duration:2,
+    titleMr:"ताप, सर्दी, जुलाब — कधी डॉक्टरकडे जावे",
+    titleHi:"बुखार, सर्दी, दस्त — डॉक्टर के पास कब जाएं",
+    descMr:"घरगुती काळजी आणि doctorकडे लगेच जाण्याची धोक्याची लक्षणं.",
+    descHi:"घरेलू देखभाल और डॉक्टर के पास तुरंत जाने के खतरे के संकेत।",
+    scriptMr:"लहान बाळांना वर्षातून अनेक वेळा सर्दी, खोकला, थोडा ताप येणं सामान्य आहे — कारण त्यांची रोगप्रतिकारशक्ती अजून तयार होत आहे. घरी काळजी घेताना: भरपूर स्तनपान किंवा द्रवपदार्थ द्या, नाक स्वच्छ ठेवा, खोलीत हवा मोकळी ठेवा. पण काही लक्षणं दिसली की लगेच डॉक्टरकडे जा — तीन महिन्यांखालील बाळाला कोणताही ताप, १००.४ डिग्री फॅरनहाइटपेक्षा जास्त ताप सतत राहणे, श्वास घेताना त्रास किंवा वेगवान श्वासोच्छ्वास, सतत उलट्या-जुलाब आणि लघवी कमी होणे — हे डिहायड्रेशनचं लक्षण आहे, आणि खूप सुस्तपणा किंवा सतत रडणं जे थांबत नाही. ताई, हे ऐकून घाबरू नका — ही फक्त माहिती आहे, जेणेकरून तुम्ही वेळेत निर्णय घेऊ शकाल. तुमची आईची अंतःप्रेरणा खूप शक्तिशाली असते — जर मनात शंका आली, तर डॉक्टरांना दाखवायला अजिबात संकोच करू नका.",
+    scriptHi:"छोटे बच्चों को साल में कई बार सर्दी, खांसी, हल्का बुखार होना सामान्य है — क्योंकि उनकी रोग प्रतिरोधक क्षमता अभी बन रही है। घर पर देखभाल करते समय: ज़्यादा स्तनपान या तरल पदार्थ दें, नाक साफ रखें, कमरे में हवा का आना-जाना रखें। लेकिन कुछ लक्षण दिखें तो तुरंत डॉक्टर के पास जाएं — तीन महीने से छोटे बच्चे को कोई भी बुखार, 100.4 डिग्री फारेनहाइट से ज़्यादा बुखार लगातार रहना, सांस लेने में परेशानी या तेज़ सांस, बार-बार उल्टी-दस्त और पेशाब कम होना — यह डिहाइड्रेशन का संकेत है, और बहुत सुस्ती या लगातार रोना जो थमे नहीं। दीदी, यह सुनकर घबराएं नहीं — यह सिर्फ जानकारी है, ताकि आप समय पर फैसला ले सकें। आपकी मां वाली समझ बहुत ताकतवर होती है — अगर मन में शंका आए, तो डॉक्टर को दिखाने में बिल्कुल संकोच न करें।"
+  },
+
+  // 💗 आईची काळजी
+  { stream:"mother", duration:3,
+    titleMr:"प्रसूतीनंतर आईची काळजी",
+    titleHi:"डिलीवरी के बाद मां की देखभाल",
+    descMr:"शरीराची विश्रांती, बेबी ब्लूज आणि पोस्टपार्टम डिप्रेशनची ओळख.",
+    descHi:"शरीर का आराम, बेबी ब्लूज़ और पोस्टपार्टम डिप्रेशन की पहचान।",
+    scriptMr:"ताई, बाळाची काळजी घेताना अनेकदा आपण स्वतःला विसरतो — पण तुमची काळजी घेणंही तितकंच महत्त्वाचं आहे. प्रसूतीनंतर शरीराला बरं होण्यासाठी वेळ लागतो — सहा आठवड्यांपर्यंत जड काम टाळा, प्रकारेसा आराम घ्या, पौष्टिक आणि गरम आहार घ्या. भावनिक चढ-उतार — कधी रडू येणं, कधी चिडचिड, कधी एकटेपणा वाटणं — हे 'बेबी ब्लूज' म्हणून ओळखलं जातं आणि पहिल्या दोन आठवड्यांत खूप सामान्य आहे. पण जर हे दुःख, चिंता, किंवा निरुत्साह दोन आठवड्यांपेक्षा जास्त काळ राहिला, झोप-भूक पूर्णपणे बिघडली, किंवा बाळाशी जोडलं जाणं कठीण वाटत असेल — तर ही 'पोस्टपार्टम डिप्रेशन' ची लक्षणं असू शकतात, आणि यासाठी डॉक्टरांची मदत घेणं अत्यंत आवश्यक आहे. हे लाजण्याची गोष्ट नाही. तुम्ही एक उत्तम आई आहात — आणि स्वतःवर प्रेम करणं, हीच तुमच्या बाळासाठीची सर्वात मोठी देणगी आहे.",
+    scriptHi:"दीदी, बच्चे की देखभाल करते समय हम अक्सर खुद को भूल जाते हैं — लेकिन आपकी देखभाल भी उतनी ही ज़रूरी है। डिलीवरी के बाद शरीर को ठीक होने में समय लगता है — छह हफ्तों तक भारी काम से बचें, पूरा आराम करें, पोषक और गर्म आहार लें। भावनात्मक उतार-चढ़ाव — कभी रोना आना, कभी चिड़चिड़ाहट, कभी अकेलापन महसूस होना — इसे 'बेबी ब्लूज़' कहते हैं और पहले दो हफ्तों में बहुत सामान्य है। लेकिन अगर यह उदासी, चिंता, या निराशा दो हफ्तों से ज़्यादा रहे, नींद-भूख पूरी तरह बिगड़ जाए, या बच्चे से जुड़ाव महसूस करना मुश्किल लगे — तो यह 'पोस्टपार्टम डिप्रेशन' के लक्षण हो सकते हैं, और इसके लिए डॉक्टर की मदद लेना बहुत ज़रूरी है। यह शर्म की बात नहीं है। आप एक बेहतरीन मां हैं — और खुद से प्यार करना ही आपके बच्चे के लिए सबसे बड़ा तोहफा है।"
+  },
+];
+TALKS.forEach((talk, i)=>{ talk.id = i; });
+
+const STREAM_ICONS = {
+  newborn:"👶", feeding:"🍼", vaccine:"💉", care:"🛁", growth:"📈", illness:"🤒", mother:"💗"
+};
+const STREAM_KEYS = ["newborn","feeding","vaccine","care","growth","illness","mother"];
+const STREAM_NAMES = {
+  mr:{
+    newborn:"नवजात काळजी (0-1 महिना)",
+    feeding:"स्तनपान व आहार",
+    vaccine:"लसीकरण",
+    care:"स्वच्छता व झोप",
+    growth:"वाढ व विकास",
+    illness:"आजार व काळजी",
+    mother:"आईची काळजी"
+  },
+  hi:{
+    newborn:"नवजात देखभाल (0-1 महीना)",
+    feeding:"स्तनपान और आहार",
+    vaccine:"टीकाकरण",
+    care:"स्वच्छता और नींद",
+    growth:"विकास के पड़ाव",
+    illness:"बीमारी और देखभाल",
+    mother:"मां की देखभाल"
+  }
+};
+
+/* ===================== BOOKMARKS (जतन केलेले) ===================== */
+const BOOKMARK_KEY = "ankur_bookmarks";
+function getBookmarks(){
+  try{ return JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || []; }catch(e){ return []; }
+}
+function isBookmarked(id){ return getBookmarks().includes(id); }
+function toggleBookmark(id){
+  let marks = getBookmarks();
+  if(marks.includes(id)){ marks = marks.filter(x=>x!==id); }
+  else{ marks.push(id); }
+  localStorage.setItem(BOOKMARK_KEY, JSON.stringify(marks));
+}
+
+/* ===================== ADMIN-DEPLOYED PODCASTS ===================== */
+const ADMIN_TALKS_KEY = "ankur_admin_talks";
+function getAdminTalks(){
+  try{ return JSON.parse(localStorage.getItem(ADMIN_TALKS_KEY)) || []; }catch(e){ return []; }
+}
+function saveAdminTalks(list){
+  localStorage.setItem(ADMIN_TALKS_KEY, JSON.stringify(list));
+}
+function getAllTalks(){
+  return TALKS.concat(getAdminTalks());
+}
+
+let currentLang = "mr";
+let currentStream = null;
+let searchQuery = "";
+
+/* ===================== SOFT INDIAN LADY VOICE PLAYBACK ===================== */
+const synth = window.speechSynthesis;
+let voicesCache = [];
+let activeUtterance = null;
+let activeBtn = null;
+let speechQueue = [];
+let speechIndex = 0;
+
+function loadVoices(){ voicesCache = synth ? synth.getVoices() : []; }
+if(synth){
+  loadVoices();
+  synth.onvoiceschanged = loadVoices;
+}
+
+function pickVoice(lang){
+  const preferredLangs = lang === "mr"
+    ? ["mr-in", "mr", "hi-in", "hi", "en-in"]
+    : ["hi-in", "hi", "mr-in", "mr", "en-in"];
+  const ladyNames = /female|woman|girl|lady|heera|kalpana|swara|zara|neerja|priya|lekha|susan|zira/i;
+  const indianNames = /india|indian|hindi|marathi|heera|kalpana|swara|zara|neerja|priya|lekha/i;
+
+  const scored = voicesCache.map(voice => {
+    const voiceLang = (voice.lang || "").toLowerCase();
+    const voiceName = voice.name || "";
+    const langIndex = preferredLangs.findIndex(item => voiceLang.startsWith(item));
+    let score = langIndex >= 0 ? 100 - (langIndex * 12) : 0;
+    if(ladyNames.test(voiceName)) score += 35;
+    if(indianNames.test(voiceName) || voiceLang.endsWith("-in")) score += 25;
+    if(voice.localService) score += 5;
+    return { voice, score };
+  }).sort((a, b) => b.score - a.score);
+
+  return (scored[0] && scored[0].score > 0) ? scored[0].voice : voicesCache[0] || null;
+}
+
+function stopSpeaking(){
+  if(synth) synth.cancel();
+  speechQueue = [];
+  speechIndex = 0;
+  if(activeBtn){
+    activeBtn.innerHTML = playBtnHTML();
+    activeBtn = null;
+  }
+  activeUtterance = null;
+}
+
+function playBtnHTML(){
+  return `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg> ${UI[currentLang].play}`;
+}
+function pauseBtnHTML(){
+  return `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/></svg> ${UI[currentLang].playing}`;
+}
+
+function splitForSpeech(text){
+  const sentences = String(text || "").split(/(?<=[.!?।])\s+/);
+  const chunks = [];
+  let current = "";
+  sentences.forEach(sentence => {
+    if((current + " " + sentence).trim().length > 180 && current){
+      chunks.push(current.trim());
+      current = sentence;
+    } else {
+      current = (current + " " + sentence).trim();
+    }
+  });
+  if(current) chunks.push(current.trim());
+  return chunks.length ? chunks : [String(text || "").trim()];
+}
+
+function finishSpeaking(btn){
+  if(activeBtn === btn){
+    btn.innerHTML = playBtnHTML();
+    activeBtn = null;
+  }
+  activeUtterance = null;
+  speechQueue = [];
+  speechIndex = 0;
+}
+
+function speakNextChunk(btn, lang, voice){
+  if(!speechQueue[speechIndex]){
+    finishSpeaking(btn);
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(speechQueue[speechIndex]);
+  utterance.lang = lang === "mr" ? "mr-IN" : "hi-IN";
+  utterance.voice = voice;
+  utterance.rate = 0.84;
+  utterance.pitch = 1.12;
+  utterance.volume = 0.95;
+  activeUtterance = utterance;
+
+  utterance.onend = ()=>{
+    speechIndex += 1;
+    speakNextChunk(btn, lang, voice);
+  };
+  utterance.onerror = ()=> finishSpeaking(btn);
+
+  synth.resume();
+  synth.speak(utterance);
+}
+
+function waitForVoices(){
+  loadVoices();
+  if(voicesCache.length) return Promise.resolve();
+  return new Promise(resolve => {
+    let done = false;
+    const finish = () => {
+      if(done) return;
+      done = true;
+      loadVoices();
+      resolve();
+    };
+    if(synth) synth.onvoiceschanged = finish;
+    setTimeout(finish, 700);
+  });
+}
+
+async function togglePlay(talk, btn){
+  if(activeBtn === btn && synth && (synth.speaking || synth.pending || speechQueue.length)){
+    stopSpeaking();
+    return;
+  }
+
+  stopSpeaking();
+  activeBtn = btn;
+  btn.innerHTML = pauseBtnHTML();
+
+  if(!synth){
+    btn.innerHTML = playBtnHTML();
+    activeBtn = null;
+    alert("या browser मध्ये voice playback support नाही. कृपया Chrome किंवा Edge वापरा.");
+    return;
+  }
+
+  const script = currentLang === "mr" ? talk.scriptMr : talk.scriptHi;
+  await waitForVoices();
+  speechQueue = splitForSpeech(script);
+  speechIndex = 0;
+  speakNextChunk(btn, currentLang, pickVoice(currentLang));
+}
+/* ===================== RENDER ===================== */
+function applyLang(){
+  const t = UI[currentLang];
+  document.getElementById("appTitle").textContent = t.appTitle;
+  document.getElementById("appTagline").textContent = t.appTagline;
+  document.getElementById("disclaimerText").textContent = t.disclaimer;
+  document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+  document.getElementById("streamsHeading").textContent = t.streamsHeading;
+  document.getElementById("backBtn").textContent = t.backBtn;
+  document.getElementById("adminLinkText").textContent = adminOpen ? t.studentText : "⚙ " + t.adminText;
+
+  document.querySelectorAll(".lang-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.lang === currentLang);
+  });
+
+  renderStreamList();
+  if(currentStream || searchQuery) renderGrid();
+}
+
+function renderStreamList(){
+  const t = UI[currentLang];
+  const list = document.getElementById("streamList");
+  list.innerHTML = "";
+
+  const savedPill = document.createElement("div");
+  savedPill.className = "stream-pill" + (currentStream === "saved" ? " active" : "");
+  savedPill.innerHTML = `<span class="icon">🔖</span> ${t.saved}`;
+  savedPill.addEventListener("click", ()=> selectStream("saved"));
+  list.appendChild(savedPill);
+
+  STREAM_KEYS.forEach(stream=>{
+    const pill = document.createElement("div");
+    pill.className = "stream-pill" + (currentStream === stream ? " active" : "");
+    pill.innerHTML = `<span class="icon">${STREAM_ICONS[stream]}</span> ${STREAM_NAMES[currentLang][stream]}`;
+    pill.addEventListener("click", ()=> selectStream(stream));
+    list.appendChild(pill);
+  });
+}
+
+function selectStream(stream){
+  stopSpeaking();
+  searchQuery = "";
+  document.getElementById("searchInput").value = "";
+  currentStream = stream;
+  renderStreamList();
+  renderGrid();
+  document.getElementById("talksSection").style.display = "block";
+  document.getElementById("talksSection").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function renderGrid(){
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  const t = UI[currentLang];
+
+  let filtered = [];
+  let headingIcon = "";
+  let headingText = "";
+  const allTalks = getAllTalks();
+
+  if(searchQuery){
+    const q = searchQuery.trim().toLowerCase();
+    filtered = allTalks.filter(talk=>{
+      const title = (currentLang === "mr" ? talk.titleMr : talk.titleHi).toLowerCase();
+      const desc = (currentLang === "mr" ? talk.descMr : talk.descHi).toLowerCase();
+      return title.includes(q) || desc.includes(q);
+    });
+    headingIcon = "🔍";
+    headingText = `"${searchQuery}" ${t.searchResultsFor}`;
+  } else if(currentStream === "saved"){
+    const marks = getBookmarks();
+    filtered = allTalks.filter(talk=> marks.includes(talk.id));
+    headingIcon = "🔖";
+    headingText = t.saved;
+  } else {
+    filtered = allTalks.filter(talk => talk.stream === currentStream);
+    headingIcon = STREAM_ICONS[currentStream];
+    headingText = STREAM_NAMES[currentLang][currentStream];
+  }
+
+  document.getElementById("talksEyebrow").textContent = headingIcon + " " + headingText;
+  document.getElementById("talksTitle").textContent = headingText;
+
+  if(filtered.length === 0){
+    const msg = document.createElement("p");
+    msg.className = "empty-msg";
+    msg.textContent = searchQuery ? t.noResults : t.noSaved;
+    grid.appendChild(msg);
+    return;
+  }
+
+  filtered.forEach(talk=>{
+    const title = currentLang === "mr" ? talk.titleMr : talk.titleHi;
+    const desc = currentLang === "mr" ? talk.descMr : talk.descHi;
+    const script = currentLang === "mr" ? talk.scriptMr : talk.scriptHi;
+
+    const card = document.createElement("article");
+    card.className = "ticket";
+    const saved = isBookmarked(talk.id);
+
+    card.innerHTML = `
+      <div class="stub">
+        <span class="mins">${talk.duration}</span>
+        <span class="minslabel">${t.min}</span>
+        <span class="stamp">🎙️</span>
+      </div>
+      <div class="body">
+        <div class="stream-tag">${STREAM_ICONS[talk.stream]} ${STREAM_NAMES[currentLang][talk.stream] || talk.stream}</div>
+        <h3>${title}</h3>
+        <p class="desc">${desc}</p>
+        <div class="actions">
+          <button class="play-btn play-toggle" type="button">${playBtnHTML()}</button>
+          <button class="icon-btn save-btn ${saved ? "active" : ""}" type="button" title="${saved ? t.saved2 : t.save}">
+            ${saved ? "★" : "☆"}
+          </button>
+          <button class="icon-btn share-btn" type="button" title="${t.share}">🔗</button>
+          <button class="icon-btn text-btn" type="button" title="${t.showText}">📄</button>
+        </div>
+        <div class="copy-note" style="display:none;">${t.copied}</div>
+        <div class="script-text"></div>
+      </div>
+    `;
+
+    const playBtn = card.querySelector(".play-toggle");
+    playBtn.addEventListener("click", ()=> togglePlay(talk, playBtn));
+
+    const saveBtn = card.querySelector(".save-btn");
+    saveBtn.addEventListener("click", ()=>{
+      toggleBookmark(talk.id);
+      const nowSaved = isBookmarked(talk.id);
+      saveBtn.classList.toggle("active", nowSaved);
+      saveBtn.textContent = nowSaved ? "★" : "☆";
+      saveBtn.title = nowSaved ? t.saved2 : t.save;
+      if(currentStream === "saved" && !nowSaved){
+        renderGrid();
+      }
+    });
+
+    const shareBtn = card.querySelector(".share-btn");
+    const copyNote = card.querySelector(".copy-note");
+    shareBtn.addEventListener("click", ()=>{
+      const shareUrl = location.href.split("#")[0].split("?")[0];
+      const shareData = { title: title, text: desc, url: shareUrl };
+      if(navigator.share){
+        navigator.share(shareData).catch(()=>{});
+      } else if(navigator.clipboard){
+        navigator.clipboard.writeText(shareUrl).then(()=>{
+          copyNote.style.display = "block";
+          setTimeout(()=>{ copyNote.style.display = "none"; }, 1800);
+        });
+      }
+    });
+
+    const textBtn = card.querySelector(".text-btn");
+    const textBox = card.querySelector(".script-text");
+    textBox.textContent = script;
+    textBtn.addEventListener("click", ()=>{
+      const open = textBox.classList.toggle("open");
+      textBtn.title = open ? t.hideText : t.showText;
+      textBtn.classList.toggle("active", open);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+/* ===================== INTERACTIONS ===================== */
+document.querySelectorAll(".lang-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    stopSpeaking();
+    currentLang = btn.dataset.lang;
+    applyLang();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", e=>{
+  searchQuery = e.target.value;
+  stopSpeaking();
+  if(searchQuery){
+    currentStream = null;
+    renderStreamList();
+    renderGrid();
+    document.getElementById("talksSection").style.display = "block";
+  } else {
+    document.getElementById("talksSection").style.display = "none";
+    renderStreamList();
+  }
+});
+
+document.getElementById("backBtn").addEventListener("click", ()=>{
+  stopSpeaking();
+  currentStream = null;
+  searchQuery = "";
+  document.getElementById("searchInput").value = "";
+  document.getElementById("talksSection").style.display = "none";
+  renderStreamList();
+  document.getElementById("streamList").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ===================== ADMIN CONSOLE ===================== */
+const adminToggle = document.getElementById("adminToggle");
+const studentView = document.getElementById("studentView");
+const adminView = document.getElementById("adminView");
+let adminOpen = false;
+
+adminToggle.addEventListener("click", ()=>{
+  stopSpeaking();
+  adminOpen = !adminOpen;
+  studentView.style.display = adminOpen ? "none" : "block";
+  adminView.style.display = adminOpen ? "block" : "none";
+  document.getElementById("adminLinkText").textContent = adminOpen ? UI[currentLang].studentText : "⚙ " + UI[currentLang].adminText;
+  if(adminOpen){
+    populateAdminSelectors();
+    renderStats();
+    renderAdminTalkList();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+});
+
+function populateAdminSelectors(){
+  const streamSel = document.getElementById("aStream");
+  const qrSel = document.getElementById("qrScope");
+  streamSel.innerHTML = "";
+  qrSel.innerHTML = "";
+
+  STREAM_KEYS.forEach(stream=>{
+    const opt = document.createElement("option");
+    opt.value = stream;
+    opt.textContent = `${STREAM_ICONS[stream]} ${STREAM_NAMES.mr[stream]}`;
+    streamSel.appendChild(opt);
+  });
+
+  const globalOpt = document.createElement("option");
+  globalOpt.value = "global";
+  globalOpt.textContent = "🌐 संपूर्ण अॅप";
+  qrSel.appendChild(globalOpt);
+
+  STREAM_KEYS.forEach(stream=>{
+    const opt = document.createElement("option");
+    opt.value = "stream:" + stream;
+    opt.textContent = `विषय: ${STREAM_ICONS[stream]} ${STREAM_NAMES.mr[stream]}`;
+    qrSel.appendChild(opt);
+  });
+}
+
+function renderStats(){
+  const all = getAllTalks();
+  const adminCount = getAdminTalks().length;
+  document.getElementById("statListeners").textContent = (3214 + adminCount * 28).toLocaleString("en-IN");
+  document.getElementById("statModules").textContent = all.length.toLocaleString("en-IN");
+  document.getElementById("statQR").textContent = (812 + adminCount * 4).toLocaleString("en-IN");
+  document.getElementById("statTokens").textContent = (146 + adminCount * 2).toLocaleString("en-IN");
+}
+
+function renderAdminTalkList(){
+  const wrap = document.getElementById("adminTalkList");
+  const adminTalks = getAdminTalks();
+  wrap.innerHTML = "";
+  if(adminTalks.length === 0){
+    wrap.innerHTML = `<div class="admin-empty">अजून कोणताही पॉडकास्ट अॅडमिनद्वारे जोडलेला नाही.</div>`;
+    return;
+  }
+  adminTalks.forEach(talk=>{
+    const row = document.createElement("div");
+    row.className = "admin-talk-row";
+    row.innerHTML = `
+      <div class="at-info">
+        <div class="at-title">${talk.titleMr}</div>
+        <div class="at-meta">${STREAM_ICONS[talk.stream] || ""} ${STREAM_NAMES.mr[talk.stream] || talk.stream} · ${talk.duration} मिनिटे</div>
+      </div>
+      <button type="button">काढा</button>
+    `;
+    row.querySelector("button").addEventListener("click", ()=>{
+      const updated = getAdminTalks().filter(x=>x.id !== talk.id);
+      saveAdminTalks(updated);
+      renderAdminTalkList();
+      renderStats();
+      renderStreamList();
+      if(currentStream || searchQuery) renderGrid();
+    });
+    wrap.appendChild(row);
+  });
+}
+
+document.getElementById("deployBtn").addEventListener("click", ()=>{
+  const titleMr = document.getElementById("aTitleMr").value.trim();
+  const titleHi = document.getElementById("aTitleHi").value.trim();
+  const stream = document.getElementById("aStream").value;
+  const duration = parseInt(document.getElementById("aDuration").value, 10) || 2;
+  const descMr = document.getElementById("aDescMr").value.trim();
+  const descHi = document.getElementById("aDescHi").value.trim();
+  const scriptMr = document.getElementById("aScriptMr").value.trim();
+  const scriptHi = document.getElementById("aScriptHi").value.trim();
+  const note = document.getElementById("deployNote");
+
+  if(!titleMr || !titleHi || !scriptMr || !scriptHi){
+    note.textContent = "⚠ कृपया मराठी व हिंदी — दोन्ही शीर्षक आणि स्क्रिप्ट भरा.";
+    note.style.color = "#c0392b";
+    note.style.display = "block";
+    return;
+  }
+
+  const adminTalks = getAdminTalks();
+  const newTalk = {
+    id: 1000 + adminTalks.length + Math.floor(Math.random()*1000),
+    stream: stream,
+    duration: duration,
+    titleMr: titleMr, titleHi: titleHi,
+    descMr: descMr || "—", descHi: descHi || "—",
+    scriptMr: scriptMr, scriptHi: scriptHi
+  };
+  adminTalks.push(newTalk);
+  saveAdminTalks(adminTalks);
+
+  note.textContent = "✅ पॉडकास्ट यशस्वीरित्या प्रकाशित झाला!";
+  note.style.color = "var(--sage)";
+  note.style.display = "block";
+
+  document.getElementById("aTitleMr").value = "";
+  document.getElementById("aTitleHi").value = "";
+  document.getElementById("aDescMr").value = "";
+  document.getElementById("aDescHi").value = "";
+  document.getElementById("aScriptMr").value = "";
+  document.getElementById("aScriptHi").value = "";
+  document.getElementById("aDuration").value = "2";
+
+  renderAdminTalkList();
+  renderStats();
+  renderStreamList();
+  if(currentStream || searchQuery) renderGrid();
+});
+
+document.getElementById("qrGenBtn").addEventListener("click", ()=>{
+  const scope = document.getElementById("qrScope").value;
+  const base = (location.href.split("#")[0]).split("?")[0];
+  let target = base;
+  if(scope.startsWith("stream:")){
+    target = base + "?stream=" + scope.split(":")[1];
+  }
+  const qrImg = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(target)}`;
+  const out = document.getElementById("qrOutput");
+  out.innerHTML = `<img src="${qrImg}" alt="QR code" /><div class="qr-link">${target}</div>`;
+});
+
+/* init */
+applyLang();
+</script>
+
+</body>
+</html>
